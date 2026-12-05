@@ -53,7 +53,7 @@ export default function SiteHeader () {
       <div className='neo-header__inner'>
         <Link className='neo-brand' to='/' aria-label='SLR Solar home'>
           <span className='neo-brand'>
-           <img src="../../public/images/slr-logo.png" alt="" />
+           <img src="/public/images/slr-logo.png" alt="Logo not Found" />
           </span>
         </Link>
         <nav className='neo-desktop-nav' aria-label='Primary navigation'>
