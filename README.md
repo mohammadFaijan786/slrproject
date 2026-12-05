@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SLR Solar — Creative 3D Redesign V2
 
 A refreshed, consistent design system for the **entire SLR Solar React website**. The original approved Hero and animated SolarStats are not altered.
@@ -108,3 +109,7 @@ Copy **both** modified files to the corresponding locations in your existing V2 
 - CSS parser: zero top-level syntax errors.
 - Standalone preview checked in Chromium at desktop and mobile widths; clicking Flash Test updates the stage content.
 - Full Vite npm build not run in this environment because project dependencies are not available locally.
+=======
+# slrproject
+This is Slr website
+>>>>>>> d25929a8061944b2334db7fe2a12516b6f182ee2
