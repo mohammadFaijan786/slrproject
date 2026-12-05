@@ -1,0 +1,490 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>SLR Solar Manufacturing Process — Design Preview</title><style>
+:root{font-family:Inter,Arial,sans-serif;color:#0b2148;background:#f3fbf7}*{box-sizing:border-box}body{margin:0}button{font:inherit}.preview-wrapper{max-width:1380px;padding:75px 26px;margin:0 auto}.preview-heading{font-weight:850;font-size:clamp(32px,4.2vw,55px);letter-spacing:-.05em;line-height:1.05;margin:12px 0 18px}.preview-heading em{font-style:normal;color:#287755}.preview-kicker{letter-spacing:.15em;font-size:11px;font-weight:800;color:#287755}.preview-paragraph{max-width:650px;font-size:16px;line-height:1.7;color:#687b78}
+
+/* ================================================================
+   SLR SOLAR - MANUFACTURING PROCESS EXPERIENCE
+   Replaces the old neo-process-grid / FlowSteps visual only.
+   Homepage Hero and SolarStats remain completely unchanged.
+   ================================================================ */
+.slr-flow {
+  --flow-navy: #0b2148;
+  --flow-deep: #091c32;
+  --flow-green: #287755;
+  --flow-neon: #76e9af;
+  --flow-muted: #78938a;
+  position: relative;
+  margin-top: 44px;
+  max-width: 100%;
+  color: var(--flow-navy);
+}
+
+.slr-flow-showcase {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  min-height: 456px;
+  border-radius: 28px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(125deg, #0b2148 8%, #092f3f 55%, #10543e 110%);
+  border: 1px solid rgba(114, 211, 166, 0.2);
+  box-shadow: 0 29px 65px rgba(10, 44, 54, 0.18), 0 5px 17px rgba(10, 44, 54, 0.09);
+}
+.slr-flow-showcase::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 45%, rgba(157, 255, 206, 0.03) 55%, transparent 65%);
+  z-index: 2;
+}
+.slr-flow-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  z-index: 3;
+  padding: clamp(27px, 3.4vw, 54px);
+}
+.slr-flow-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #b3ead1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.slr-flow-live-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--flow-neon);
+  box-shadow: 0 0 0 5px rgba(97, 225, 159, 0.15), 0 0 18px rgba(94, 234, 174, 0.6);
+  animation: slr-flow-beacon 2.7s ease-in-out infinite;
+}
+@keyframes slr-flow-beacon {
+  50% { box-shadow: 0 0 0 11px rgba(97, 225, 159, 0), 0 0 26px rgba(94, 234, 174, 0.5); }
+}
+.slr-flow-copy__body {
+  position: relative;
+  z-index: 1;
+  padding-top: 35px;
+  animation: slr-flow-copy-in 0.55s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes slr-flow-copy-in {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.slr-flow-watermark {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  color: rgba(127, 236, 181, 0.055);
+  font-size: clamp(115px, 12vw, 215px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.09em;
+  user-select: none;
+  pointer-events: none;
+}
+.slr-flow-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: max-content;
+  color: #a9f1cb;
+  background: rgba(113, 238, 174, 0.11);
+  border: 1px solid rgba(113, 238, 174, 0.25);
+  border-radius: 100px;
+  padding: 9px 14px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.slr-flow-copy h3 {
+  font-size: clamp(40px, 4.1vw, 67px);
+  line-height: 1.06;
+  letter-spacing: -0.065em;
+  font-weight: 850;
+  color: #fff;
+  margin: 24px 0 12px;
+  position: relative;
+  max-width: 590px;
+}
+.slr-flow-summary {
+  display: block;
+  color: #a4f0c8;
+  font-size: clamp(15px, 1.45vw, 20px);
+  line-height: 1.35;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+.slr-flow-copy p {
+  color: rgba(229, 246, 239, 0.72);
+  max-width: 425px;
+  line-height: 1.76;
+  font-size: clamp(13px, 1.02vw, 15px);
+  margin: 0;
+}
+.slr-flow-showcase__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: auto;
+  padding-top: 36px;
+}
+.slr-flow-progress { flex: 1 1 auto; max-width: 360px; min-width: 0; }
+.slr-flow-progress__labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #9dceb9;
+  letter-spacing: 0.13em;
+  font-size: 9px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.slr-flow-progress__labels b { font-size: 11px; color: #fff; white-space: nowrap; }
+.slr-flow-progress__track {
+  height: 4px;
+  width: 100%;
+  border-radius: 100px;
+  background: rgba(185, 233, 207, 0.21);
+  overflow: hidden;
+}
+.slr-flow-progress__track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2ac481, #b7fbd6);
+  box-shadow: 0 0 10px rgba(118, 233, 175, 0.5);
+  transition: width 0.65s cubic-bezier(.2,.8,.2,1);
+}
+.slr-flow-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.slr-flow-control {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(211, 255, 228, 0.25);
+  color: #dcf9e8;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  display: inline-grid;
+  place-items: center;
+  transition: transform 0.24s ease, color 0.24s ease, background 0.24s ease;
+}
+.slr-flow-control:hover { background: #b9f3d5; color: var(--flow-navy); transform: translateY(-3px); }
+.slr-flow-control--next { background: #8ee9b4; color: #103a32; border-color: transparent; }
+
+/* Dramatic technical art area */
+.slr-flow-art {
+  position: relative;
+  min-width: 0;
+  min-height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 52% 51%, rgba(41, 159, 111, 0.37), transparent 50%);
+  perspective: 900px;
+}
+.slr-flow-art__grid {
+  position: absolute;
+  inset: -35%;
+  background-image: linear-gradient(rgba(123, 239, 191, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(123, 239, 191, 0.1) 1px, transparent 1px);
+  background-size: 35px 35px;
+  transform: perspective(540px) rotateX(61deg) translateY(5%) scale(1.14);
+  opacity: 0.53;
+  -webkit-mask-image: radial-gradient(ellipse, #000 22%, transparent 73%);
+  mask-image: radial-gradient(ellipse, #000 22%, transparent 73%);
+}
+.slr-flow-art__halo {
+  position: absolute;
+  width: 65%;
+  height: 60%;
+  left: 19%;
+  top: 24%;
+  border-radius: 50%;
+  background: rgba(80, 238, 158, 0.22);
+  filter: blur(62px);
+  animation: slr-flow-halo 6s ease-in-out infinite alternate;
+}
+@keyframes slr-flow-halo { to { opacity: .48; transform: scale(1.3); } }
+.slr-flow-art__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(74%, 450px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(143, 236, 178, 0.29);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotateX(60deg) rotate(0deg);
+  box-shadow: 0 0 0 33px rgba(98, 215, 141, 0.045), 0 0 0 74px rgba(98, 215, 141, 0.025);
+}
+.slr-flow-art__ring--inner { width: min(48%, 270px); border-style: dashed; opacity: 0.75; }
+.slr-flow-art__cross { color: #a5f6c9; opacity: .65; font-size: 25px; font-weight: 200; position: absolute; }
+.slr-flow-art__cross--top { top: 19%; left: 24%; }
+.slr-flow-art__cross--bottom { bottom: 19%; right: 16%; }
+.slr-flow-art__scene {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: slr-flow-art-intro 0.7s ease-out both;
+}
+@keyframes slr-flow-art-intro {
+  from { opacity: 0; transform: translateY(10px) scale(.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.slr-flow-art__panel-shadow {
+  position: absolute;
+  width: 260px;
+  height: 100px;
+  left: 50%;
+  top: 68%;
+  transform: translate(-50%, -50%);
+  background: rgba(1, 9, 19, 0.7);
+  filter: blur(32px);
+  border-radius: 50%;
+}
+.slr-flow-art__module {
+  width: clamp(220px, 22vw, 320px);
+  aspect-ratio: .80;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  gap: 3px;
+  padding: 8px;
+  position: absolute;
+  left: 51%;
+  top: 52%;
+  border: 8px solid #566e7b;
+  outline: 1px solid rgba(218, 255, 247, 0.78);
+  background: #07121d;
+  box-shadow: 6px 9px 0 #080e18, 15px 20px 0 #152733, 24px 34px 65px rgba(0, 0, 0, 0.67), 0 0 40px rgba(84, 203, 144, .14);
+  overflow: hidden;
+  transform: translate(-50%, -50%) rotateX(14deg) rotateY(-19deg) rotateZ(-16deg);
+  animation: slr-flow-panel-float 6.5s ease-in-out infinite;
+}
+.slr-flow-art__module i {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  background: linear-gradient(145deg, #1c3543 0%, #0c1b2b 75%);
+  border: 1px solid rgba(170, 207, 223, 0.33);
+  box-shadow: inset 1px 1px 4px rgba(111, 200, 219, .11);
+  animation: slr-flow-cell-shine 4.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--cell-index) * 20ms);
+}
+@keyframes slr-flow-cell-shine { to { filter: brightness(1.36); } }
+@keyframes slr-flow-panel-float {
+  0%, 100% { transform: translate(-50%, -50%) rotateX(14deg) rotateY(-19deg) rotateZ(-16deg); }
+  50% { transform: translate(-50%, -54%) rotateX(17deg) rotateY(-15deg) rotateZ(-13deg); }
+}
+.slr-flow-art__scan {
+  position: absolute;
+  left: -10%; right: -10%; top: -15%; height: 12%;
+  background: linear-gradient(180deg, transparent, rgba(79, 251, 181, .29), rgba(123, 249, 192, .66), transparent);
+  box-shadow: 0 0 35px rgba(84, 240, 160, 0.46);
+  opacity: .8;
+  animation: slr-flow-scan 5s linear infinite;
+  pointer-events: none;
+}
+@keyframes slr-flow-scan { to { top: 113%; } }
+.slr-flow-art__data {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border: 1px solid rgba(126, 231, 179, 0.2);
+  border-radius: 13px;
+  background: rgba(7, 26, 40, 0.66);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #dcf9ea;
+  box-shadow: 0 9px 30px rgba(0,0,0,.16);
+  padding: 14px 17px;
+}
+.slr-flow-art__data--top { top: 10%; right: 7%; }
+.slr-flow-art__data--bottom { bottom: 8%; left: 8%; }
+.slr-flow-art__data span:first-child { font-size: 9px; letter-spacing: .13em; color: #8fcbaf; font-weight: 750; }
+.slr-flow-art__data strong, .slr-flow-art__data b { font-size: 11px; letter-spacing: .08em; font-weight: 800; }
+.slr-flow-art__bars { display: flex; gap: 4px; align-items: flex-end; height: 16px; }
+.slr-flow-art__bars i { width: 8px; height: 6px; background: #65e9a3; border-radius: 2px; animation: slr-flow-bars 1.1s ease-in-out infinite alternate; }
+.slr-flow-art__bars i:nth-child(2) { height: 12px; animation-delay: .12s; }
+.slr-flow-art__bars i:nth-child(3) { height: 9px; animation-delay: .22s; }
+.slr-flow-art__bars i:nth-child(4) { height: 16px; animation-delay: .33s; }
+.slr-flow-art__bars i:nth-child(5) { height: 11px; animation-delay: .41s; }
+@keyframes slr-flow-bars { to { opacity: .35; transform: scaleY(.65); } }
+
+/* Stage choice cards: airy, tactile surfaces rather than old plain square grid */
+.slr-flow-path-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 43px 3px 21px;
+}
+.slr-flow-path-header__eyebrow {
+  display: block;
+  color: var(--flow-green);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.19em;
+  margin-bottom: 10px;
+}
+.slr-flow-path-header h4 {
+  color: var(--flow-navy);
+  margin: 0;
+  font-size: clamp(24px, 2.6vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  font-weight: 850;
+}
+.slr-flow-path-header__caption {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: #719182;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+.slr-flow-path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.slr-flow-step {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 194px;
+  padding: 24px 22px 25px;
+  border: 1px solid #dbeae3;
+  background: linear-gradient(145deg, #ffffff, #f7fffb);
+  border-radius: 19px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(17, 68, 50, .035);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s, background .3s;
+}
+.slr-flow-step::before {
+  content: '';
+  position: absolute;
+  right: -50px;
+  top: -50px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(68, 194, 133, .13), transparent 70%);
+  pointer-events: none;
+  opacity: .5;
+  transition: transform .4s, opacity .4s;
+}
+.slr-flow-step:hover, .slr-flow-step.is-active {
+  transform: translateY(-7px);
+  border-color: #8dddb0;
+  box-shadow: 0 18px 32px rgba(18, 95, 61, 0.1);
+}
+.slr-flow-step:hover::before, .slr-flow-step.is-active::before { transform: scale(1.35); opacity: 1; }
+.slr-flow-step.is-active { background: linear-gradient(146deg, #e8faef, #d9f3e5); }
+.slr-flow-step__top { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.slr-flow-step__number { font-size: 11px; font-weight: 850; letter-spacing: .17em; color: #7b9d90; }
+.slr-flow-step__arrow { color: #83b29e; transition: transform .25s, color .25s; }
+.slr-flow-step:hover .slr-flow-step__arrow, .slr-flow-step.is-active .slr-flow-step__arrow { color: var(--flow-green); transform: translate(3px,-3px); }
+.slr-flow-step__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 51px;
+  height: 51px;
+  margin: 19px 0 17px;
+  border-radius: 13px;
+  background: #e8f8ee;
+  color: var(--flow-green);
+  border: 1px solid rgba(52, 148, 92, .13);
+  transform: rotate(-6deg);
+  box-shadow: 4px 5px 0 rgba(45, 143, 91, .07);
+  transition: transform .4s ease, background .3s, color .3s;
+}
+.slr-flow-step:hover .slr-flow-step__icon, .slr-flow-step.is-active .slr-flow-step__icon {
+  transform: rotate(0deg) scale(1.06);
+  color: #fff;
+  background: var(--flow-green);
+}
+.slr-flow-step__title { color: var(--flow-navy); font-size: clamp(15px, 1.45vw, 20px); font-weight: 850; line-height: 1.22; margin-bottom: 8px; }
+.slr-flow-step small { color: #729184; font-size: 10px; letter-spacing: .08em; font-weight: 700; line-height: 1.45; text-transform: uppercase; }
+.slr-flow-step__track { position: absolute; bottom: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg,#208a5d,#a8f4c7); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+.slr-flow-step:hover .slr-flow-step__track, .slr-flow-step.is-active .slr-flow-step__track { transform: scaleX(1); }
+.slr-flow-step:focus-visible, .slr-flow-control:focus-visible { outline: 3px solid #7adfac; outline-offset: 4px; }
+
+@media (max-width: 1090px) {
+  .slr-flow-showcase { grid-template-columns: 1fr 1fr; }
+  .slr-flow-art__module { width: clamp(200px, 25vw, 260px); }
+  .slr-flow-copy { padding: 31px; }
+  .slr-flow-copy h3 { font-size: clamp(35px, 4vw, 54px); }
+  .slr-flow-step { padding: 21px 17px 22px; }
+}
+@media (max-width: 800px) {
+  .slr-flow-showcase { grid-template-columns: 1fr; }
+  .slr-flow-copy { min-height: 400px; }
+  .slr-flow-art { min-height: 355px; }
+  .slr-flow-art__module { width: 265px; }
+  .slr-flow-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slr-flow-step { min-height: 186px; }
+}
+@media (max-width: 520px) {
+  .slr-flow { margin-top: 28px; }
+  .slr-flow-showcase { border-radius: 20px; }
+  .slr-flow-copy { padding: 26px 21px; min-height: 415px; }
+  .slr-flow-copy__body { padding-top: 32px; }
+  .slr-flow-copy h3 { font-size: clamp(35px, 9.2vw, 49px); }
+  .slr-flow-copy p { font-size: 13px; }
+  .slr-flow-eyebrow { font-size: 9px; letter-spacing: .11em; }
+  .slr-flow-showcase__bottom { gap: 12px; }
+  .slr-flow-progress__labels { font-size: 8px; }
+  .slr-flow-control { width: 40px; height: 40px; }
+  .slr-flow-art { min-height: 320px; }
+  .slr-flow-art__module { width: 210px; }
+  .slr-flow-art__data { padding: 10px; }
+  .slr-flow-art__data strong, .slr-flow-art__data b { font-size: 9px; }
+  .slr-flow-art__data span:first-child { font-size: 8px; }
+  .slr-flow-art__data--top { top: 7%; right: 4%; }
+  .slr-flow-art__data--bottom { bottom: 6%; left: 4%; }
+  .slr-flow-path-header { margin: 30px 2px 16px; }
+  .slr-flow-path-header h4 { font-size: 24px; }
+  .slr-flow-path-header__caption { display: none; }
+  .slr-flow-path { gap: 10px; }
+  .slr-flow-step { padding: 17px 12px 18px; min-height: 175px; border-radius: 14px; }
+  .slr-flow-step__icon { width: 41px; height: 41px; margin: 15px 0 14px; }
+  .slr-flow-step__title { font-size: 14px; }
+  .slr-flow-step small { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slr-flow *, .slr-flow *::before, .slr-flow *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+</style></head><body><main class="preview-wrapper"><span class="preview-kicker">MANUFACTURING / PRECISION</span><h1 class="preview-heading">Precision at <em>every stage.</em></h1><p class="preview-paragraph">Our manufacturing journey combines quality control, precision engineering and performance validation at every stage of production.</p>
+<div class="slr-flow"><div class="slr-flow-showcase"><div class="slr-flow-copy" aria-live="polite"><div class="slr-flow-eyebrow"><span class="slr-flow-live-dot"></span><span id="eyebrow">PRECISION PROCESS / 01 OF 08</span></div><div class="slr-flow-copy__body" id="copy"><span class="slr-flow-watermark" id="watermark">01</span><div class="slr-flow-tag"><span>◈</span> <span id="tag">COMPONENT ASSURANCE</span></div><h3 id="title">Incoming Material</h3><strong class="slr-flow-summary" id="summary">Quality begins before assembly.</strong><p id="detail">Incoming components are checked for consistency and readiness before moving to the production line.</p></div><div class="slr-flow-showcase__bottom"><div class="slr-flow-progress"><div class="slr-flow-progress__labels"><span>PRODUCTION JOURNEY</span><b id="counter">01 / 08</b></div><div class="slr-flow-progress__track"><span id="meter" style="width:12.5%"></span></div></div><div class="slr-flow-controls"><button class="slr-flow-control" id="prev" aria-label="Previous manufacturing stage">←</button><button class="slr-flow-control slr-flow-control--next" id="next" aria-label="Next manufacturing stage">→</button></div></div></div><div class="slr-flow-art" aria-hidden="true"><div class="slr-flow-art__grid"></div><div class="slr-flow-art__halo"></div><span class="slr-flow-art__ring slr-flow-art__ring--outer"></span><span class="slr-flow-art__ring slr-flow-art__ring--inner"></span><span class="slr-flow-art__cross slr-flow-art__cross--top">+</span><span class="slr-flow-art__cross slr-flow-art__cross--bottom">+</span><div class="slr-flow-art__scene"><div class="slr-flow-art__panel-shadow"></div><div class="slr-flow-art__module"><i style="--cell-index:0"></i><i style="--cell-index:1"></i><i style="--cell-index:2"></i><i style="--cell-index:3"></i><i style="--cell-index:4"></i><i style="--cell-index:5"></i><i style="--cell-index:6"></i><i style="--cell-index:7"></i><i style="--cell-index:8"></i><i style="--cell-index:9"></i><i style="--cell-index:10"></i><i style="--cell-index:11"></i><i style="--cell-index:12"></i><i style="--cell-index:13"></i><i style="--cell-index:14"></i><i style="--cell-index:15"></i><i style="--cell-index:16"></i><i style="--cell-index:17"></i><i style="--cell-index:18"></i><i style="--cell-index:19"></i><i style="--cell-index:20"></i><i style="--cell-index:21"></i><i style="--cell-index:22"></i><i style="--cell-index:23"></i><i style="--cell-index:24"></i><i style="--cell-index:25"></i><i style="--cell-index:26"></i><i style="--cell-index:27"></i><i style="--cell-index:28"></i><i style="--cell-index:29"></i><i style="--cell-index:30"></i><i style="--cell-index:31"></i><i style="--cell-index:32"></i><i style="--cell-index:33"></i><i style="--cell-index:34"></i><i style="--cell-index:35"></i><i style="--cell-index:36"></i><i style="--cell-index:37"></i><i style="--cell-index:38"></i><i style="--cell-index:39"></i><i style="--cell-index:40"></i><i style="--cell-index:41"></i><i style="--cell-index:42"></i><i style="--cell-index:43"></i><i style="--cell-index:44"></i><i style="--cell-index:45"></i><i style="--cell-index:46"></i><i style="--cell-index:47"></i><div class="slr-flow-art__scan"></div></div></div><div class="slr-flow-art__data slr-flow-art__data--top"><span>SLR / MODULE SYSTEM</span><strong id="readout">MATERIAL CHECK</strong></div><div class="slr-flow-art__data slr-flow-art__data--bottom"><span>QUALITY CONTROL</span><b id="stage">STAGE 01</b><span class="slr-flow-art__bars"><i></i><i></i><i></i><i></i><i></i></span></div></div></div><div class="slr-flow-path-header"><div><span class="slr-flow-path-header__eyebrow">EXPLORE THE WORKFLOW</span><h4>Eight stages. One standard of precision.</h4></div><span class="slr-flow-path-header__caption">SELECT ANY STAGE ↓</span></div><div class="slr-flow-path"><button type="button" class="slr-flow-step is-active" data-index="0" aria-pressed="true"><span class="slr-flow-step__top"><span class="slr-flow-step__number">01</span><span class="slr-flow-step__arrow">↗</span></span><span class="slr-flow-step__icon">▦</span><strong class="slr-flow-step__title">Incoming Material</strong><small>COMPONENT ASSURANCE</small><span class="slr-flow-step__track"></span></button><button type="button" class="slr-flow-step " data-index="1" aria-pressed="false"><span class="slr-flow-step__top"><span class="slr-flow-step__number">02</span><span class="slr-flow-step__arrow">↗</span></span><span class="slr-flow-step__icon">▤</span><strong class="slr-flow-step__title">Cell Sorting</strong><small>CELL MATCHING</small><span class="slr-flow-step__track"></span></button><button type="button" class="slr-flow-step " data-index="2" aria-pressed="false"><span class="slr-flow-step__top"><span class="slr-flow-step__number">03</span><span class="slr-flow-step__arrow">↗</span></span><span class="slr-flow-step__icon">ϟ</span><strong class="slr-flow-step__title">Stringing</strong><small>ELECTRICAL CONNECTION</small><span class="slr-flow-step__track"></span></button><button type="button" class="slr-flow-step " data-index="3" aria-pressed="false"><span class="slr-flow-step__top"><span class="slr-flow-step__number">04</span><span class="slr-flow-step__arrow">↗</span></span><span class="slr-flow-step__icon">⬡</span><strong class="slr-flow-step__title">Lamination</strong><small>LAYER PROTECTION</small><span class="slr-flow-step__track"></span></button><button type="button" class="slr-flow-step " data-index="4" aria-pressed="false"><span class="slr-flow-step__top"><span class="slr-flow-step__number">05</span><span class="slr-flow-step__arrow">↗</span></span><span class="slr-flow-step__icon">⌕</span><strong class="slr-flow-step__title">EL Testing</strong><small>INTERNAL INSPECTION</small><span class="slr-flow-step__track"></span></button><button type="button" class="slr-flow-step " data-index="5" aria-pressed="false"><span class="slr-flow-step__top"><span class="slr-flow-step__number">06</span><span class="slr-flow-step__arrow">↗</span></span><span class="slr-flow-step__icon">☀</span><strong class="slr-flow-step__title">Flash Test</strong><small>POWER VALIDATION</small><span class="slr-flow-step__track"></span></button><button type="button" class="slr-flow-step " data-index="6" aria-pressed="false"><span class="slr-flow-step__top"><span class="slr-flow-step__number">07</span><span class="slr-flow-step__arrow">↗</span></span><span class="slr-flow-step__icon">✓</span><strong class="slr-flow-step__title">Visual QC</strong><small>FINAL QUALITY REVIEW</small><span class="slr-flow-step__track"></span></button><button type="button" class="slr-flow-step " data-index="7" aria-pressed="false"><span class="slr-flow-step__top"><span class="slr-flow-step__number">08</span><span class="slr-flow-step__arrow">↗</span></span><span class="slr-flow-step__icon">▣</span><strong class="slr-flow-step__title">Packaging</strong><small>SAFE DISPATCH</small><span class="slr-flow-step__track"></span></button></div></div></main><script>
+const details=[
+['Quality begins before assembly.','Incoming components are checked for consistency and readiness before moving to the production line.','MATERIAL CHECK'],
+['A precise start for every string.','Solar cells are sorted by their electrical characteristics to support balanced, consistent module output.','CELL MATCHING'],
+['Every connection matters.','Cells are connected into electrical strings with attention to alignment and contact quality.','STRING ALIGNMENT'],
+['Protection built into the structure.','The cell assembly is encapsulated to protect its electrical layers and support long-term durability.','LAYER INTEGRITY'],
+['See what the eye cannot.','Electroluminescence inspection helps reveal hidden cracks or defects that may affect module quality.','EL INSPECTION'],
+['Performance put to the test.','A controlled flash test measures electrical output under simulated sunlight conditions.','OUTPUT VALIDATION'],
+['The details define the finish.','The finished module is inspected for visible issues, alignment and overall finish before packing.','VISUAL QUALITY'],
+['Ready for the journey ahead.','Completed modules are packaged to help protect them during handling, storage and transportation.','DISPATCH READY']];
+const titles=['Incoming Material', 'Cell Sorting', 'Stringing', 'Lamination', 'EL Testing', 'Flash Test', 'Visual QC', 'Packaging'];const tags=['COMPONENT ASSURANCE', 'CELL MATCHING', 'ELECTRICAL CONNECTION', 'LAYER PROTECTION', 'INTERNAL INSPECTION', 'POWER VALIDATION', 'FINAL QUALITY REVIEW', 'SAFE DISPATCH'];let index=0;
+function choose(i){index=(i+8)%8;let n=String(index+1).padStart(2,'0');for(const [id,value] of Object.entries({eyebrow:`PRECISION PROCESS / ${n} OF 08`,watermark:n,tag:tags[index],title:titles[index],summary:details[index][0],detail:details[index][1],counter:`${n} / 08`,readout:details[index][2],stage:`STAGE ${n}`})) document.getElementById(id).textContent=value;document.getElementById('meter').style.width=`${(index+1)*12.5}%`;document.querySelectorAll('[data-index]').forEach((x,i)=>{x.classList.toggle('is-active',i===index);x.setAttribute('aria-pressed',String(i===index))})}
+document.querySelectorAll('[data-index]').forEach(el=>el.addEventListener('click',()=>choose(Number(el.dataset.index))));document.getElementById('next').addEventListener('click',()=>choose(index+1));document.getElementById('prev').addEventListener('click',()=>choose(index-1));
+</script></body></html>
