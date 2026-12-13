@@ -8,7 +8,7 @@ export default function SiteFooter() {
   return <footer className="neo-footer">
     <div className="neo-container">
       <div className="neo-footer__top">
-        <div><div className="neo-footer__brand"><SunMedium size={26}/> <b>SLR SOLAR</b></div><h2>ENGINEERED<br/><span>TO LAST.</span></h2><p>Sustainability · Longevity · Reliability</p></div>
+        <div><div className="neo-footer__brand"><SunMedium size={26}/> <b>SLR SOLAR</b></div><h2>Engineered<br/><span>To Last.</span></h2><p>Sustainability · Longevity · Reliability</p></div>
         <div className="neo-footer__links">
           <div><span className="neo-label">EXPLORE</span>{links.map(([label,to])=><Link key={to} to={to}>{label}</Link>)}</div>
           <div><span className="neo-label">CONNECT</span><a href="mailto:info@slrsolar.in">info@slrsolar.in</a><a href="tel:+919216047609">+91 9216047609</a><Link to="/partner-with-us">Partner with us <ArrowUpRight size={14}/></Link><a href="https://instagram.com/slr.solar/" target="_blank" rel="noreferrer">Instagram</a><a href="https://in.linkedin.com/company/slr-solar-pvt-ltd" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://facebook.com/slr.solar.pvt.ltd/" target="_blank" rel="noreferrer">Facebook</a><a href="https://youtube.com/@slr-solar" target="_blank" rel="noreferrer">YouTube</a></div>

@@ -41,8 +41,11 @@ export default function Home() {
           ".slr-hero__tagline",
           {
             opacity: 0,
-            y: 25,
-            duration: 0.8,
+            y: 18,
+            scale: 0.82,
+            transformOrigin: "left center",
+            ease: "back.out(1.55)",
+            duration: 0.85,
           },
           "-=0.45"
         )

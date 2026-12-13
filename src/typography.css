@@ -1,0 +1,25 @@
+
+/* Typography refinement: readable title case and balanced tracking. */
+h1, h2, h3, h4 {
+  text-transform: capitalize;
+  letter-spacing: -0.015em !important;
+  word-spacing: 0.045em;
+}
+h1 em, h2 em, h3 em, h4 em,
+h1 span, h2 span, h3 span, h4 span {
+  letter-spacing: inherit;
+  word-spacing: inherit;
+}
+body { letter-spacing: 0.012em; word-spacing: 0.045em; }
+p, li, td, th { letter-spacing: 0.012em; word-spacing: 0.045em; }
+.slr-hero .slr-hero__title { letter-spacing: -0.018em !important; }
+.slr-hero .slr-hero__tagline {
+  letter-spacing: 0.005em; word-spacing: 0.065em;
+  transform-origin: left center;
+  overflow-wrap: break-word;
+}
+.slr-hero .slr-hero__line span { white-space: normal; }
+@media (max-width: 600px) {
+  .slr-hero .slr-hero__title { letter-spacing: -0.025em !important; word-spacing: 0.025em; }
+  .slr-hero .slr-hero__tagline { letter-spacing: 0; word-spacing: 0.035em; }
+}
