@@ -34,9 +34,10 @@ function PagePosition() {
       : "SLR Solar — next-generation solar PV modules, precision manufacturing and lasting performance.");
   }, [location.pathname]);
   useEffect(() => {
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch { /* Keep malformed fragments harmless. */ }
     if (id) {
-      const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" }));
       return () => cancelAnimationFrame(frame);
     }
     window.scrollTo({ top: 0, behavior: "instant" });

@@ -1241,6 +1241,26 @@ export function AboutPage () {
   )
 }
 
+// Responsive original SLR factory photography. Captions describe visible details.
+function FactoryPhoto ({ name, caption, className = '' }) {
+  const base = '/images/factory/' + name
+  return (
+    <figure className={'slr-factory-photo ' + className}>
+      <img src={base + '.webp'}
+        srcSet={base + '-800.webp 800w, ' + base + '.webp 1600w'}
+        sizes='(max-width: 650px) 90vw, (max-width: 1000px) 45vw, 35vw'
+        width={1600} height={1066} loading='lazy' decoding='async' alt={caption} />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  )
+}
+
+function FactoryPhotoGrid ({ photos }) {
+  return <div className='slr-factory-photo-grid'>
+    {photos.map(([name, caption]) => <FactoryPhoto key={name} name={name} caption={caption} />)}
+  </div>
+}
+
 export function ProductPage () {
   const [specTab, setSpecTab] = useState('Electrical')
   return (
@@ -1304,6 +1324,11 @@ export function ProductPage () {
               </>
             }
           />
+          <FactoryPhotoGrid photos={[
+            ['module-front', 'Finished solar module — front view'],
+            ['module-angle', 'Solar module — angled view'],
+            ['module-cell-detail', 'Cell surface and interconnection detail']
+          ]} />
           <div className='neo-features-list'>
             {productFeatures.map((text, i) => (
               <div key={text} className='neo-feature-row neo-reveal'>
@@ -1452,34 +1477,7 @@ export function ManufacturingPage () {
                 ))}
               </ul>
             </div>
-            <div
-              className='neo-automation-art'
-              aria-label='Abstract illustration of an automated solar module production line'
-            >
-              <div className='neo-automation-art__grid' />
-              <div className='neo-automation-art__laser' />
-              <div className='neo-automation-art__readout'>
-                <span>SLR / AUTOMATION</span>
-                <b>PROCESS MONITORING</b>
-                <i />
-              </div>
-              <div className='neo-automation-art__line' />
-              <div className='neo-automation-art__panel'>
-                <div className='neo-automation-art__cells'>
-                  {Array.from({ length: 36 }, (_, i) => (
-                    <i key={i} />
-                  ))}
-                </div>
-              </div>
-              <div className='neo-automation-art__robot'>
-                <span />
-                <span />
-                <span />
-              </div>
-              <span className='neo-automation-art__label'>
-                PRECISION · AUTOMATION · TRACEABILITY
-              </span>
-            </div>
+            <FactoryPhoto name='factory-floor' caption='SLR Solar automated production floor' className='slr-factory-photo--feature' />
           </div>
         </div>
       </section>
@@ -1495,6 +1493,11 @@ export function ManufacturingPage () {
             description='Our Bifacial N-TOPCon G12R is built to perform across rooftop, commercial, and utility-scale installations.'
           />
           <FlowSteps />
+          <FactoryPhotoGrid photos={[
+            ['factory-operator', 'Operator at the production control station'],
+            ['module-layup', 'Module assembly on the production line'],
+            ['module-conveyor', 'Solar module on an automated conveyor']
+          ]} />
         </div>
       </section>
       <section className='neo-section neo-why'>
@@ -1507,6 +1510,11 @@ export function ManufacturingPage () {
               </>
             }
           />
+          <FactoryPhotoGrid photos={[
+            ['module-monitoring', 'Digital module inspection station'],
+            ['module-inspection', 'Visual inspection on the production line'],
+            ['module-sorting', 'Finished modules at the sorting station']
+          ]} />
           <div className='neo-test-grid'>
             {[
               ['EL Tester', 'ELECTROLUMINESCENCE'],

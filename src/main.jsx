@@ -2,10 +2,12 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
+import "./fonts.css";
 import "./site.css";
 import "./creative.css";
 import "./typography.css";
+import "./polish.css";
 
 createRoot(document.getElementById("root")).render(
-  <React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>
+  <React.StrictMode><BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><App/></BrowserRouter></React.StrictMode>
 );

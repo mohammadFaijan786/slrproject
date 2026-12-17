@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { ArrowUpRight, Menu, X, SunMedium } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 
 const nav = [
   { label: 'Home', href: '/' },
@@ -52,10 +52,10 @@ export default function SiteHeader () {
       />
       <div className='neo-header__inner'>
         <Link className='neo-brand' to='/' aria-label='SLR Solar home'>
-          <span className='neo-brand'>
-           <img src='/images/slr-logo.png'
-            alt='SLR Solar Logo' />
-          </span>
+          <img className='neo-brand__mark' src='/images/slr-logo-mark.png'
+            alt='' width={620} height={287} />
+          <img className='neo-brand__tagline' src='/images/slr-logo-tagline.png'
+            alt='Sustainability, Longevity, Reliability' width={1645} height={88} />
         </Link>
         <nav className='neo-desktop-nav' aria-label='Primary navigation'>
           {nav.map(item => (
@@ -95,6 +95,7 @@ export default function SiteHeader () {
           <NavLink
             onClick={() => setMenuOpen(false)}
             to={item.href}
+            end={item.href === '/'}
             key={item.href}
             tabIndex={menuOpen ? 0 : -1}
           >
