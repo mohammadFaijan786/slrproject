@@ -20,7 +20,7 @@ export default function SiteHeader () {
   }, [location.pathname, location.hash])
   useEffect(() => {
     const update = () => {
-      setScrolled(window.scrollY > 30)
+      setScrolled(window.scrollY > 60)
       const total = Math.max(
         1,
         document.documentElement.scrollHeight - window.innerHeight
