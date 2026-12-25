@@ -1,6 +1,7 @@
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { createSolarPanel, disposeScene, rendererOptions, renderPixelRatio, PANEL_REFERENCE } from "./solarPanel.js";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./SolarStats.css";
@@ -50,6 +51,7 @@ const metrics = [
 export default function SolarStats() {
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
+  const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -99,6 +101,7 @@ export default function SolarStats() {
       });
     }, section);
 
+
     // Actual Three.js black solar module
     let renderer;
     let frameId;
@@ -114,17 +117,14 @@ export default function SolarStats() {
     camera.position.set(0, 0, 7);
 
     try {
-      renderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: true,
-        powerPreference: "low-power",
-      });
+      renderer = new THREE.WebGLRenderer(rendererOptions());
     } catch {
+      setFallback(true);
       return () => ctx.revert();
     }
 
     renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio || 1, 2)
+      renderPixelRatio()
     );
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -147,85 +147,10 @@ export default function SolarStats() {
     accentLight.position.set(3, -1, 4);
     scene.add(accentLight);
 
-    const solarGroup = new THREE.Group();
+    let disposed = false;
+    const solarGroup = createSolarPanel(3.12, () => { if (!disposed) renderer.render(scene, camera); });
     scene.add(solarGroup);
-
-    // Black aluminum frame
-    const frame = new THREE.Mesh(
-      new THREE.BoxGeometry(2.05, 3.12, 0.12),
-      new THREE.MeshStandardMaterial({
-        color: 0x121820,
-        metalness: 0.78,
-        roughness: 0.25,
-      })
-    );
-    solarGroup.add(frame);
-
-    // Solar glass
-    const glass = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.91, 2.98),
-      new THREE.MeshPhysicalMaterial({
-        color: 0x080f17,
-        metalness: 0.35,
-        roughness: 0.17,
-        clearcoat: 1,
-        clearcoatRoughness: 0.12,
-      })
-    );
-    glass.position.z = 0.067;
-    solarGroup.add(glass);
-
-    // 60 individual solar cells
-    const cellGeometry = new THREE.PlaneGeometry(
-      0.28,
-      0.27
-    );
-
-    const cellMaterial = new THREE.MeshStandardMaterial({
-      color: 0x172631,
-      metalness: 0.55,
-      roughness: 0.21,
-      side: THREE.DoubleSide,
-    });
-
-    const cells = new THREE.InstancedMesh(
-      cellGeometry,
-      cellMaterial,
-      60
-    );
-
-    const dummy = new THREE.Object3D();
-    let index = 0;
-
-    for (let row = 0; row < 10; row++) {
-      for (let col = 0; col < 6; col++) {
-        dummy.position.set(
-          (col - 2.5) * 0.31,
-          (row - 4.5) * 0.29,
-          0.073
-        );
-
-        dummy.updateMatrix();
-        cells.setMatrixAt(index++, dummy.matrix);
-      }
-    }
-
-    cells.instanceMatrix.needsUpdate = true;
-    solarGroup.add(cells);
-
-    // Metallic border
-    const edges = new THREE.LineSegments(
-      new THREE.EdgesGeometry(
-        new THREE.BoxGeometry(2.05, 3.12, 0.12)
-      ),
-      new THREE.LineBasicMaterial({
-        color: 0x839a9e,
-        transparent: true,
-        opacity: 0.65,
-      })
-    );
-    solarGroup.add(edges);
-
+    solarGroup.rotation.set(-.12, -.34, .12);
     // Animated orbit
     const orbit = new THREE.Mesh(
       new THREE.TorusGeometry(2.15, 0.012, 6, 110),
@@ -266,13 +191,17 @@ export default function SolarStats() {
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
+      renderer.render(scene, camera);
     };
 
     observer = new ResizeObserver(onResize);
     observer.observe(mount);
     onResize();
 
+    let visible = false;
     const animate = (time = 0) => {
+      frameId = null;
+      if (!visible || disposed) return;
       if (!reducedMotion) {
         frameId = requestAnimationFrame(animate);
       }
@@ -299,9 +228,16 @@ export default function SolarStats() {
       renderer.render(scene, camera);
     };
 
-    animate();
+    const visibility = new IntersectionObserver(entries => {
+      visible = entries[0]?.isIntersecting ?? true;
+      if (visible && !frameId) frameId = requestAnimationFrame(animate);
+      if (!visible && frameId) { cancelAnimationFrame(frameId); frameId = null; }
+    });
+    visibility.observe(mount);
 
     return () => {
+      disposed = true;
+      visibility.disconnect();
       ctx.revert();
 
       section.removeEventListener("pointermove", onMove);
@@ -310,18 +246,7 @@ export default function SolarStats() {
       observer.disconnect();
       cancelAnimationFrame(frameId);
 
-      scene.traverse((object) => {
-        object.geometry?.dispose();
-
-        if (object.material) {
-          const materials = Array.isArray(object.material)
-            ? object.material
-            : [object.material];
-
-          materials.forEach((material) => material.dispose());
-        }
-      });
-
+      disposeScene(scene);
       renderer.dispose();
 
       if (mount.contains(renderer.domElement)) {
@@ -354,7 +279,7 @@ export default function SolarStats() {
             className="slr-stats-3d"
             ref={canvasRef}
             aria-hidden="true"
-          />
+          >{fallback && <img className="slr-stats-fallback" src={PANEL_REFERENCE} alt="" />}</div>
         </div>
 
         <div className="slr-stats-grid">

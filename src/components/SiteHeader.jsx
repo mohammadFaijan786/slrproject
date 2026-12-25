@@ -10,7 +10,7 @@ const nav = [
   { label: 'Why SLR', href: '/why-slr' },
   { label: 'Blog', href: '/blog' }
 ]
-export default function SiteHeader () {
+export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const progressRef = useRef(null)
@@ -51,11 +51,26 @@ export default function SiteHeader () {
         aria-hidden='true'
       />
       <div className='neo-header__inner'>
-        <Link className='neo-brand' to='/' aria-label='SLR Solar home'>
-          <img className='neo-brand__mark' src='/images/slr-logo-mark.png'
-            alt='' width={620} height={287} />
-          <img className='neo-brand__tagline' src='/images/slr-logo-tagline.png'
-            alt='Sustainability, Longevity, Reliability' width={1645} height={88} />
+        <Link
+          className='neo-brand'
+          to='/'
+          aria-label='SLR Solar home'
+        >
+          <img
+            className='neo-brand__mark'
+            src='/images/SLR-Solar-Logo.png'
+            alt='SLR Solar'
+            width={620}
+            height={287}
+          />
+
+          <img
+            className='neo-brand__tagline'
+            src='/images/SLR-Solar-Tagline.png'
+            alt='Sustainability, Longevity, Reliability'
+            width={1645}
+            height={88}
+          />
         </Link>
         <nav className='neo-desktop-nav' aria-label='Primary navigation'>
           {nav.map(item => (

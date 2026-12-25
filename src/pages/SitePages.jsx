@@ -385,11 +385,7 @@ function PageBanner ({ eyebrow, title, desc, aside }) {
             <span className='neo-banner-blueprint__ring neo-banner-blueprint__ring--one' />
             <span className='neo-banner-blueprint__ring neo-banner-blueprint__ring--two' />
             <div className='neo-banner-blueprint__panel'>
-              <div className='neo-banner-blueprint__cells'>
-                {Array.from({ length: 60 }, (_, i) => (
-                  <i key={i} />
-                ))}
-              </div>
+              
             </div>
             <span className='neo-banner-blueprint__signal neo-banner-blueprint__signal--one' />
             <span className='neo-banner-blueprint__signal neo-banner-blueprint__signal--two' />
@@ -516,9 +512,7 @@ function FlowSteps ({ steps = flow, details = processDetails } = {}) {
           <div className='slr-flow-art__scene' key={`scene-${active}`}>
             <div className='slr-flow-art__panel-shadow' />
             <div className='slr-flow-art__module'>
-              {Array.from({ length: 48 }, (_, index) => (
-                <i key={index} style={{ '--cell-index': index }} />
-              ))}
+              
               <div className='slr-flow-art__scan' />
             </div>
           </div>
@@ -587,13 +581,7 @@ function Insights ({ limit = 3 }) {
               THE SOLAR JOURNAL / SLR
             </span>
             <span className='neo-insight__art-ring' />
-            <div className='neo-insight__module' aria-hidden='true'>
-              <div>
-                {Array.from({ length: 48 }, (_, c) => (
-                  <i key={c} />
-                ))}
-              </div>
-            </div>
+            <div className='neo-insight__module' aria-hidden='true' />
             <span className='neo-insight__art-grid' />
           </div>
           <div className='neo-insight__body'>
@@ -619,13 +607,7 @@ function InviteBlock ({
       <div className='neo-invite__grain' aria-hidden='true' />
       <div className='neo-invite__visual' aria-hidden='true'>
         <div className='neo-invite__halo' />
-        <div className='neo-invite__solar'>
-          <div>
-            {Array.from({ length: 48 }, (_, i) => (
-              <i key={i} />
-            ))}
-          </div>
-        </div>
+        <div className='neo-invite__solar' />
         <span className='neo-invite__orbit neo-invite__orbit--one' />
         <span className='neo-invite__orbit neo-invite__orbit--two' />
       </div>
@@ -894,11 +876,7 @@ export function HomeExtras () {
               </div>
               <div className='neo-automation-art__line' />
               <div className='neo-automation-art__panel'>
-                <div className='neo-automation-art__cells'>
-                  {Array.from({ length: 36 }, (_, i) => (
-                    <i key={i} />
-                  ))}
-                </div>
+                
               </div>
               <div className='neo-automation-art__robot'>
                 <span />

@@ -200,7 +200,7 @@ export default function Home() {
             <div className="slr-hero__tilt" ref={houseRef}>
               <img
                 className="slr-hero__house"
-                src="/images/home-main.png"
+                src="/images/home-main.webp"
                 alt="Modern solar-powered home"
                 loading="eager"
                 fetchPriority="high"
